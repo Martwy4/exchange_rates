@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator walut</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Kalkulator walut</h1>
+
+        <form method="POST">
+            <label>Wybierz walutę:</label>
+            <select name="currency">
+                {% for rate in rates %}
+                <option value="{{ rate.code }}">
+                    {{ rate.code }} - {{ rate.currency }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Ilość waluty:</label>
+            <input type="number" step="0.01" name="amount" required>
+
+            <button type="submit">Przelicz</button>
+        </form>
+
+        {% if result %}
+            <div class="result">
+                Koszt zakupu: <strong>{{ result }} PLN</strong>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
